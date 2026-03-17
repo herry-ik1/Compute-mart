@@ -3,13 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-
-    <!-- Favicon-->
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2906/2906277.png">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%231e3c72'>🖥️</text></svg>">
     <title>Compute Mart - Computer Hardware Store Pakistan</title>
     <style>
-
+        /* -------------------- GLOBAL STYLES -------------------- */
         * {
             margin: 0;
             padding: 0;
@@ -23,7 +21,7 @@
             overflow-x: hidden;
         }
 
-        /* Header and Navigation */
+        /* -------------------- HEADER & NAVIGATION -------------------- */
         header {
             background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
             color: white;
@@ -97,7 +95,7 @@
             clear: both;
         }
 
-        /* Hero Slider Section */
+        /* -------------------- HERO SLIDER -------------------- */
         .hero {
             position: relative;
             width: 100%;
@@ -161,7 +159,7 @@
             100% { transform: translateX(0); }
         }
 
-        /* Main Content */
+        /* -------------------- MAIN CONTENT -------------------- */
         .container {
             max-width: 1200px;
             margin: 0 auto;
@@ -189,7 +187,7 @@
             border-radius: 2px;
         }
 
-        /* Category Buttons */
+        /* -------------------- CATEGORY BUTTONS -------------------- */
         .category-buttons {
             display: flex;
             justify-content: center;
@@ -216,10 +214,10 @@
             color: white;
         }
 
-        /* Products Grid */
+        /* -------------------- PRODUCTS GRID -------------------- */
         .products-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 2rem;
             margin-top: 2rem;
         }
@@ -230,6 +228,8 @@
             overflow: hidden;
             box-shadow: 0 5px 20px rgba(0,0,0,0.1);
             transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
         }
 
         .product-card:hover {
@@ -255,6 +255,9 @@
 
         .product-info {
             padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
         }
 
         .product-info h3 {
@@ -273,10 +276,23 @@
         .product-info .description {
             color: #666;
             line-height: 1.6;
-            margin-bottom: 1rem;
+            margin-bottom: 0.75rem;
             font-size: 0.9rem;
         }
 
+        /* Specification list inside product card */
+        .specs {
+            margin: 0.5rem 0 1rem 0;
+            padding-left: 1.2rem;
+            font-size: 0.85rem;
+            color: #444;
+            list-style-type: circle;
+        }
+        .specs li {
+            margin-bottom: 0.2rem;
+        }
+
+        /* -------------------- BUTTONS -------------------- */
         .btn {
             display: inline-block;
             padding: 0.8rem 1.2rem;
@@ -291,6 +307,7 @@
             font-size: 0.9rem;
             margin-right: 0.5rem;
             margin-bottom: 0.5rem;
+            text-align: center;
         }
 
         .btn:hover {
@@ -306,7 +323,86 @@
             background: #128C7E;
         }
 
-        /* Cart Section */
+        .btn-danger {
+            background: #dc3545;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-sm {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        /* -------------------- COMPARISON SECTION -------------------- */
+        .compare-section {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: #eef2f7;
+            border-radius: 20px;
+            border: 2px solid #1e3c7230;
+        }
+        .compare-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        .compare-select {
+            flex: 1 1 250px;
+        }
+        .compare-select label {
+            font-weight: 600;
+            color: #1e3c72;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+        .compare-select select {
+            width: 100%;
+            padding: 0.7rem;
+            border-radius: 12px;
+            border: 2px solid #1e3c72;
+            font-size: 1rem;
+            background: white;
+        }
+        .compare-table {
+            margin-top: 2rem;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            display: none;
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .compare-table.active {
+            display: table;
+        }
+        .compare-table th {
+            background: #1e3c72;
+            color: white;
+            padding: 1.2rem;
+            font-size: 1.2rem;
+            width: 33%;
+        }
+        .compare-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #ddd;
+            vertical-align: top;
+        }
+        .compare-table tr:last-child td {
+            border-bottom: none;
+        }
+        .compare-table td:first-child {
+            font-weight: 600;
+            background: #f0f4fa;
+            width: 33%;
+        }
+
+        /* -------------------- CART SECTION -------------------- */
         .cart-section {
             margin-top: 3rem;
             padding: 2rem;
@@ -322,6 +418,36 @@
             padding: 1rem;
             border-bottom: 1px solid #eee;
         }
+        
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .cart-item-actions {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        
+        .cart-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .cart-quantity span {
+            min-width: 30px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .cart-item-price {
+            font-weight: 600;
+            color: #2a5298;
+        }
 
         .cart-total {
             font-size: 1.5rem;
@@ -329,9 +455,20 @@
             color: #1e3c72;
             text-align: right;
             margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid #eee;
+        }
+        
+        .cart-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
         }
 
-        /* About Page */
+        /* -------------------- ABOUT PAGE -------------------- */
         .about-content {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -377,7 +514,7 @@
             border-radius: 15px;
         }
 
-        /* Contact Page */
+        /* -------------------- CONTACT PAGE -------------------- */
         .contact-container {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -435,28 +572,25 @@
             margin-right: 1rem;
         }
 
-        /* Form Success Message */
-        .form-success {
-            margin-top: 1rem;
-            padding: 1rem;
-            background: #d4edda;
-            color: #155724;
-            border-radius: 8px;
-            text-align: center;
-            display: none;
-        }
-
+        /* Form Success/Error Messages */
+        .form-success,
         .form-error {
             margin-top: 1rem;
             padding: 1rem;
-            background: #f8d7da;
-            color: #721c24;
             border-radius: 8px;
             text-align: center;
             display: none;
         }
+        .form-success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .form-error {
+            background: #f8d7da;
+            color: #721c24;
+        }
 
-        /* Footer */
+        /* -------------------- FOOTER -------------------- */
         footer {
             background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
             color: white;
@@ -465,7 +599,7 @@
             margin-top: 3rem;
         }
 
-        /* Mobile Responsive */
+        /* -------------------- RESPONSIVE DESIGN -------------------- */
         @media (max-width: 768px) {
             .nav-toggle {
                 display: block;
@@ -517,6 +651,26 @@
             .features {
                 grid-template-columns: 1fr;
             }
+            .compare-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            
+            .cart-item-info {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .cart-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
         }
 
         @media (max-width: 375px){
@@ -528,6 +682,7 @@
     </style>
 </head>
 <body>
+    <!-- HEADER SECTION -->
     <header>
         <div class="logo">COMPUTE <span>MART</span></div>
         <div class="nav-toggle" onclick="toggleMenu()">☰</div>
@@ -541,7 +696,7 @@
         </nav>
     </header>
 
-    <!-- Home Page -->
+    <!-- HOME PAGE -->
     <div id="home-page" class="page active-page">
         <!-- Hero Slider -->
         <section class="hero">
@@ -585,7 +740,7 @@
                 </div>
             </div>
         </section>
-
+        
         <!-- Categories Section with Product Cards -->
         <div class="container">
             <h2 class="section-title">Shop by Category</h2>
@@ -602,32 +757,65 @@
         </div>
     </div>
 
-    <!-- Products Page -->
+    <!-- PRODUCTS PAGE -->
     <div id="products-page" class="page" style="display: none;">
         <div class="container">
             <h2 class="section-title">All Products</h2>
             <div class="category-buttons">
-                <button class="category-btn active" onclick="filterProducts('all', 'products')">All</button>
-                <button class="category-btn" onclick="filterProducts('mouse', 'products')">🖱️ Mouse</button>
-                <button class="category-btn" onclick="filterProducts('keyboard', 'products')">⌨️ Keyboard</button>
-                <button class="category-btn" onclick="filterProducts('monitor', 'products')">🖥️ Monitor</button>
-                <button class="category-btn" onclick="filterProducts('processor', 'products')">⚡ Processor</button>
-                <button class="category-btn" onclick="filterProducts('ram', 'products')">🔋 RAM</button>
-                <button class="category-btn" onclick="filterProducts('motherboard', 'products')">🔧 Motherboard</button>
+                <button class="category-btn active" onclick="filterProducts('all', 'products'); populateCompareSelects('all')">All</button>
+                <button class="category-btn" onclick="filterProducts('mouse', 'products'); populateCompareSelects('mouse')">🖱️ Mouse</button>
+                <button class="category-btn" onclick="filterProducts('keyboard', 'products'); populateCompareSelects('keyboard')">⌨️ Keyboard</button>
+                <button class="category-btn" onclick="filterProducts('monitor', 'products'); populateCompareSelects('monitor')">🖥️ Monitor</button>
+                <button class="category-btn" onclick="filterProducts('processor', 'products'); populateCompareSelects('processor')">⚡ Processor</button>
+                <button class="category-btn" onclick="filterProducts('ram', 'products'); populateCompareSelects('ram')">🔋 RAM</button>
+                <button class="category-btn" onclick="filterProducts('motherboard', 'products'); populateCompareSelects('motherboard')">🔧 Motherboard</button>
             </div>
             <div id="products-container" class="products-grid"></div>
+
+            <!-- Comparison Tool -->
+            <div class="compare-section">
+                <h3 style="color:#1e3c72; margin-bottom:1.5rem;">🔍 Compare Products (same category)</h3>
+                <div class="compare-controls">
+                    <div class="compare-select">
+                        <label>First product</label>
+                        <select id="compare1" onchange="updateCompareTable()">
+                            <option value="">-- Choose --</option>
+                        </select>
+                    </div>
+                    <div class="compare-select">
+                        <label>Second product</label>
+                        <select id="compare2" onchange="updateCompareTable()">
+                            <option value="">-- Choose --</option>
+                        </select>
+                    </div>
+                    <button class="btn" onclick="clearCompare()">Clear</button>
+                </div>
+                <table id="compare-table" class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Specification</th>
+                            <th id="compare-title1">Product A</th>
+                            <th id="compare-title2">Product B</th>
+                        </tr>
+                    </thead>
+                    <tbody id="compare-body"></tbody>
+                </table>
+            </div>
             
-            <!-- Shopping Cart -->
+            <!-- Shopping Cart with Remove/Cancel Functionality -->
             <div class="cart-section">
                 <h3 style="color: #1e3c72; margin-bottom: 1rem;">🛒 Your Cart</h3>
                 <div id="cart-items"></div>
                 <div id="cart-total" class="cart-total">Total: Rs. 0</div>
-                <button class="btn" onclick="checkout()" style="width: 100%; margin-top: 1rem;">Checkout via WhatsApp</button>
+                <div class="cart-actions">
+                    <button class="btn btn-danger" onclick="clearCart()" id="clear-cart-btn" style="display: none;">Empty Cart</button>
+                    <button class="btn" onclick="checkout()" id="checkout-btn" style="display: none;">Checkout via WhatsApp</button>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- About Page -->
+    <!-- ABOUT PAGE -->
     <div id="about-page" class="page" style="display: none;">
         <div class="container">
             <h2 class="section-title">About Compute Mart</h2>
@@ -667,7 +855,7 @@
         </div>
     </div>
 
-    <!-- Contact Page with Netlify Form -->
+    <!-- CONTACT PAGE -->
     <div id="contact-page" class="page" style="display: none;">
         <div class="container">
             <h2 class="section-title">Contact Us</h2>
@@ -675,9 +863,7 @@
                 <div class="contact-form">
                     <h3 style="margin-bottom: 1.5rem; color: #1e3c72;">Send us a message</h3>
                     
-                    <!-- Netlify Form - data-netlify="true" is important -->
                     <form name="contact" method="POST" data-netlify="true" onsubmit="return handleNetlifySubmit(event)">
-                        <!-- Hidden input required for Netlify forms -->
                         <input type="hidden" name="form-name" value="contact" />
                         
                         <div class="form-group">
@@ -699,18 +885,15 @@
                         <button type="submit" class="btn" style="width: 100%;">Send Message</button>
                     </form>
                     
-                    <!-- Success Message (hidden by default) -->
                     <div id="form-success" class="form-success">
                         ✅ Thank you! Your message has been sent. We'll contact you soon.
                     </div>
                     
-                    <!-- Error Message (hidden by default) -->
                     <div id="form-error" class="form-error">
                         ❌ Error sending message. Please try again or WhatsApp us directly.
                     </div>
                 </div>
                 
-                <!-- Contact Info -->
                 <div class="contact-info">
                     <h3>Get in Touch</h3>
                     <div class="info-item">
@@ -730,7 +913,6 @@
                         <div class="info-text">Mon - Sat: 11:00 AM - 9:00 PM</div>
                     </div>
                     
-                    <!-- WhatsApp Button -->
                     <div style="margin-top: 2rem;">
                         <a href="https://wa.me/923183782852" target="_blank" class="btn btn-whatsapp" style="display: block; text-align: center;">📱 WhatsApp Us</a>
                     </div>
@@ -744,67 +926,67 @@
     </footer>
 
     <script>
-        
-const products = [
-    // Mice (7) - Prices in PKR
-    { id: 1, name: "Logitech G502 Hero", price: 15499, category: "mouse", desc: "25K DPI, 11 buttons, RGB", img: "images/Logitech G502 Hero.jpg" },
-    { id: 2, name: "Razer DeathAdder V2", price: 14299, category: "mouse", desc: "20K DPI, Optical switches", img: "images/Razer DeathAdder V2.jpg" },
-    { id: 3, name: "SteelSeries Rival 600", price: 16499, category: "mouse", desc: "Dual sensor, 12K DPI", img: "images/SteelSeries Rival 600.jpg" },
-    { id: 4, name: "Corsair Harpoon RGB", price: 12999, category: "mouse", desc: "6K DPI, Lightweight", img: "images/Corsair Harpoon RGB.jpg" },
-    { id: 5, name: "HyperX Pulsefire", price: 13499, category: "mouse", desc: "16K DPI, Omron switches", img: "images/HyperX Pulsefire.jpg" },
-    { id: 6, name: "ASUS ROG Gladius", price: 15299, category: "mouse", desc: "19K DPI, RGB, Ergonomic", img: "images/ASUS ROG Gladius.jpg" },
-    { id: 7, name: "Cooler Master MM710", price: 13999, category: "mouse", desc: "16K DPI, Ultra-light 53g", img: "images/Cooler Master MM710.jpg" },
+        // PRODUCTS DATABASE with detailed specifications
+        const products = [
+            // Mice (7)
+            { id: 1, name: "Logitech G502 Hero", price: 15499, category: "mouse", desc: "25K DPI, 11 buttons, RGB", img: "images/Logitech G502 Hero.jpg", specs: ["Sensor: Hero 25K", "DPI: 100-25,600", "Buttons: 11 programmable", "Weight: 121g", "Connection: Wired USB"] },
+            { id: 2, name: "Razer DeathAdder V2", price: 14299, category: "mouse", desc: "20K DPI, Optical switches", img: "images/Razer DeathAdder V2.jpg", specs: ["Sensor: Focus+ 20K", "DPI: 20,000", "Switches: Optical", "Weight: 88g", "Cable: Speedflex"] },
+            { id: 3, name: "SteelSeries Rival 600", price: 16499, category: "mouse", desc: "Dual sensor, 12K DPI", img: "images/SteelSeries Rival 600.jpg", specs: ["Sensor: TrueMove3+ dual", "DPI: 12,000", "Weight: 96g adjustable", "RGB: 8 zones", "Connection: Wired"] },
+            { id: 4, name: "Corsair Harpoon RGB", price: 12999, category: "mouse", desc: "6K DPI, Lightweight", img: "images/Corsair Harpoon RGB.jpg", specs: ["Sensor: PMW3320", "DPI: 6,000", "Grip: Contoured", "Weight: 85g", "Buttons: 6"] },
+            { id: 5, name: "HyperX Pulsefire", price: 13499, category: "mouse", desc: "16K DPI, Omron switches", img: "images/HyperX Pulsefire.jpg", specs: ["Sensor: Pixart 3389", "DPI: 16,000", "Switches: Omron", "Weight: 95g", "RGB: Yes"] },
+            { id: 6, name: "ASUS ROG Gladius", price: 15299, category: "mouse", desc: "19K DPI, RGB, Ergonomic", img: "images/ASUS ROG Gladius.jpg", specs: ["Sensor: 19K DPI", "Switches: Omron 50M", "Design: Ergonomic", "Aura Sync RGB", "Detachable cable"] },
+            { id: 7, name: "Cooler Master MM710", price: 13999, category: "mouse", desc: "16K DPI, Ultra-light 53g", img: "images/Cooler Master MM710.jpg", specs: ["Sensor: Pixart 3389", "DPI: 16,000", "Shell: Honeycomb", "Weight: 53g", "Buttons: 6"] },
 
-    // Keyboards (7) - Prices in PKR
-    { id: 8, name: "Redragon K552", price: 12799, category: "keyboard", desc: "Mechanical, RGB, Blue switches", img: "images/Redragon K552.jpg" },
-    { id: 9, name: "Cosmic Byte CB-GK-16", price: 11999, category: "keyboard", desc: "RGB, Outemu Blue", img: "images/Cosmic Byte CB-GK-16.jpg" },
-    { id: 10, name: "Zebronics Max Plus", price: 11599, category: "keyboard", desc: "RGB, Multimedia keys", img: "images/Zebronics Max Plus.jpg" },
-    { id: 11, name: "Razer BlackWidow", price: 18499, category: "keyboard", desc: "Green switches, RGB", img: "images/Razer BlackWidow.jpg" },
-    { id: 12, name: "Logitech G413", price: 16499, category: "keyboard", desc: "Mechanical, Aluminum", img: "images/Logitech G413.jpg" },
-    { id: 13, name: "Corsair K70 RGB", price: 22499, category: "keyboard", desc: "Cherry MX, Aluminum", img: "images/Corsair K70 RGB.jpg" },
-    { id: 14, name: "HyperX Alloy FPS", price: 15499, category: "keyboard", desc: "Cherry MX Red, Compact", img: "images/HyperX Alloy FPS.jpg" },
+            // Keyboards (7)
+            { id: 8, name: "Redragon K552", price: 12799, category: "keyboard", desc: "Mechanical, RGB, Blue switches", img: "images/Redragon K552.jpg", specs: ["Switch: Outemu Blue", "Keycaps: Double-shot", "Size: TKL", "Backlight: RGB", "Frame: Metal"] },
+            { id: 9, name: "Cosmic Byte CB-GK-16", price: 11999, category: "keyboard", desc: "RGB, Outemu Blue", img: "images/Cosmic Byte CB-GK-16.jpg", specs: ["Switch: Outemu Blue", "Anti-ghosting", "RGB backlit", "Multimedia keys", "Wrist rest"] },
+            { id: 10, name: "Zebronics Max Plus", price: 11599, category: "keyboard", desc: "RGB, Multimedia keys", img: "images/Zebronics Max Plus.jpg", specs: ["Switch: Membrane", "RGB zones", "Dedicated media", "Water-resistant", "Braided cable"] },
+            { id: 11, name: "Razer BlackWidow", price: 18499, category: "keyboard", desc: "Green switches, RGB", img: "images/Razer BlackWidow.jpg", specs: ["Switch: Razer Green", "RGB Chroma", "Aluminum top", "Pass-through USB", "Ergonomic"] },
+            { id: 12, name: "Logitech G413", price: 16499, category: "keyboard", desc: "Mechanical, Aluminum", img: "images/Logitech G413.jpg", specs: ["Switch: Romer-G", "Aluminum case", "USB pass-through", "Backlit", "Compact"] },
+            { id: 13, name: "Corsair K70 RGB", price: 22499, category: "keyboard", desc: "Cherry MX, Aluminum", img: "images/Corsair K70 RGB.jpg", specs: ["Switch: Cherry MX Red", "Aluminum frame", "RGB per key", "Multimedia", "Detachable wrist"] },
+            { id: 14, name: "HyperX Alloy FPS", price: 15499, category: "keyboard", desc: "Cherry MX Red, Compact", img: "images/HyperX Alloy FPS.jpg", specs: ["Switch: Cherry MX Red", "Compact tenkeyless", "Solid steel frame", "Red backlight", "Travel case"] },
 
-    // Monitors (7) - Prices in PKR
-    { id: 15, name: "LG 22 inch HD", price: 28499, category: "monitor", desc: "22 inch, 60Hz, IPS", img: "images/LG 22 inch HD.jpg" },
-    { id: 16, name: "Samsung 24 inch", price: 32999, category: "monitor", desc: "24 inch, 75Hz, VA", img: "images/Samsung 24 inch.jpg" },
-    { id: 17, name: "Acer 27 inch 4K", price: 74999, category: "monitor", desc: "27 inch 4K, IPS, 60Hz", img: "images/Acer 27 inch 4K.jpg" },
-    { id: 18, name: "BenQ Zowie 24", price: 58999, category: "monitor", desc: "144Hz, 1ms, TN", img: "images/BenQ Zowie 24.jpg" },
-    { id: 19, name: "MSI 27 inch", price: 102999, category: "monitor", desc: "165Hz, 1ms, Curved", img: "images/MSI 27 inch.jpg" },
-    { id: 20, name: "LG Ultrawide 29", price: 65999, category: "monitor", desc: "29 inch Ultrawide", img: "images/LG Ultrawide 29.jpg" },
-    { id: 21, name: "ASUS 24 inch", price: 42999, category: "monitor", desc: "144Hz, 1ms, IPS", img: "images/ASUS 24 inch.jpg" },
+            // Monitors (7)
+            { id: 15, name: "LG 22 inch HD", price: 28499, category: "monitor", desc: "22 inch, 60Hz, IPS", img: "images/LG 22 inch HD.jpg", specs: ["Size: 21.5 inch", "Panel: IPS", "Resolution: 1920x1080", "Refresh: 60Hz", "Inputs: HDMI, VGA"] },
+            { id: 16, name: "Samsung 24 inch", price: 32999, category: "monitor", desc: "24 inch, 75Hz, VA", img: "images/Samsung 24 inch.jpg", specs: ["Size: 24 inch", "Panel: VA", "Resolution: FHD", "Refresh: 75Hz", "AMD FreeSync"] },
+            { id: 17, name: "Acer 27 inch 4K", price: 74999, category: "monitor", desc: "27 inch 4K, IPS, 60Hz", img: "images/Acer 27 inch 4K.jpg", specs: ["Size: 27 inch", "4K UHD", "IPS Panel", "60Hz", "HDR10"] },
+            { id: 18, name: "BenQ Zowie 24", price: 58999, category: "monitor", desc: "144Hz, 1ms, TN", img: "images/BenQ Zowie 24.jpg", specs: ["Size: 24 inch", "Panel: TN", "144Hz", "1ms response", "DyAc technology"] },
+            { id: 19, name: "MSI 27 inch", price: 102999, category: "monitor", desc: "165Hz, 1ms, Curved", img: "images/MSI 27 inch.jpg", specs: ["Curved 1500R", "165Hz refresh", "1ms MPRT", "WQHD 2560x1440", "RGB lighting"] },
+            { id: 20, name: "LG Ultrawide 29", price: 65999, category: "monitor", desc: "29 inch Ultrawide", img: "images/LG Ultrawide 29.jpg", specs: ["29 inch 21:9", "2560x1080", "IPS", "75Hz", "FreeSync"] },
+            { id: 21, name: "ASUS 24 inch", price: 42999, category: "monitor", desc: "144Hz, 1ms, IPS", img: "images/ASUS 24 inch.jpg", specs: ["24 inch IPS", "144Hz", "1ms ELMB", "G-Sync compatible", "GamePlus"] },
 
-    // Processors (7) - Prices in PKR
-    { id: 22, name: "Intel i3-12100", price: 30499, category: "processor", desc: "4 cores, 8 threads", img: "images/Intel i3-12100.jpg" },
-    { id: 23, name: "Intel i5-12400", price: 46499, category: "processor", desc: "6 cores, 12 threads", img: "images/Intel i5-12400.jpg" },
-    { id: 24, name: "Intel i7-12700", price: 78999, category: "processor", desc: "12 cores, 20 threads", img: "images/Intel i7-12700.jpg" },
-    { id: 25, name: "AMD Ryzen 5 5600", price: 45499, category: "processor", desc: "6 cores, 12 threads", img: "images/AMD Ryzen 5 5600.jpg" },
-    { id: 26, name: "AMD Ryzen 7 5800", price: 77999, category: "processor", desc: "8 cores, 16 threads", img: "images/AMD Ryzen 7 5800.jpg" },
-    { id: 27, name: "AMD Ryzen 9 5900", price: 108999, category: "processor", desc: "12 cores, 24 threads", img: "images/AMD Ryzen 9 5900.jpg" },
-    { id: 28, name: "Intel i9-12900", price: 125999, category: "processor", desc: "16 cores, 24 threads", img: "images/Intel i9-12900.jpg" },
+            // Processors (7)
+            { id: 22, name: "Intel i3-12100", price: 30499, category: "processor", desc: "4 cores, 8 threads", img: "images/Intel i3-12100.jpg", specs: ["Cores: 4", "Threads: 8", "Base: 3.3GHz", "Boost: 4.3GHz", "LGA1700"] },
+            { id: 23, name: "Intel i5-12400", price: 46499, category: "processor", desc: "6 cores, 12 threads", img: "images/Intel i5-12400.jpg", specs: ["Cores: 6", "Threads: 12", "Base: 2.5GHz", "Boost: 4.4GHz", "LGA1700"] },
+            { id: 24, name: "Intel i7-12700", price: 78999, category: "processor", desc: "12 cores, 20 threads", img: "images/Intel i7-12700.jpg", specs: ["Cores: 12 (8P+4E)", "Threads: 20", "Max Turbo: 4.9GHz", "25MB Cache", "LGA1700"] },
+            { id: 25, name: "AMD Ryzen 5 5600", price: 45499, category: "processor", desc: "6 cores, 12 threads", img: "images/AMD Ryzen 5 5600.jpg", specs: ["Cores: 6", "Threads: 12", "Base: 3.5GHz", "Boost: 4.4GHz", "AM4"] },
+            { id: 26, name: "AMD Ryzen 7 5800", price: 77999, category: "processor", desc: "8 cores, 16 threads", img: "images/AMD Ryzen 7 5800.jpg", specs: ["Cores: 8", "Threads: 16", "Base: 3.4GHz", "Boost: 4.6GHz", "AM4"] },
+            { id: 27, name: "AMD Ryzen 9 5900", price: 108999, category: "processor", desc: "12 cores, 24 threads", img: "images/AMD Ryzen 9 5900.jpg", specs: ["Cores: 12", "Threads: 24", "Base: 3.7GHz", "Boost: 4.8GHz", "AM4"] },
+            { id: 28, name: "Intel i9-12900", price: 125999, category: "processor", desc: "16 cores, 24 threads", img: "images/Intel i9-12900.jpg", specs: ["Cores: 16 (8P+8E)", "Threads: 24", "Max Turbo: 5.1GHz", "30MB Cache", "LGA1700"] },
 
-    // RAM (7) - Prices in PKR
-    { id: 29, name: "Corsair 8GB DDR4", price: 8999, category: "ram", desc: "3200MHz, Desktop", img: "images/Corsair 8GB DDR4.jpg" },
-    { id: 30, name: "G.Skill 16GB DDR4", price: 15499, category: "ram", desc: "3600MHz, RGB", img: "images/G.Skill 16GB DDR4.jpg" },
-    { id: 31, name: "Kingston 8GB", price: 7599, category: "ram", desc: "2666MHz, Desktop", img: "images/Kingston 8GB.jpg" },
-    { id: 32, name: "Crucial 16GB", price: 14999, category: "ram", desc: "3200MHz, Laptop", img: "images/Crucial 16GB.jpg" },
-    { id: 33, name: "Corsair 32GB DDR4", price: 25999, category: "ram", desc: "3600MHz, RGB", img: "images/Corsair 32GB DDR4.jpg" },
-    { id: 34, name: "Samsung 16GB DDR5", price: 21499, category: "ram", desc: "4800MHz, Desktop", img: "images/Samsung 16GB DDR5.jpg" },
-    { id: 35, name: "G.Skill 32GB DDR5", price: 36999, category: "ram", desc: "6000MHz, RGB", img: "images/G.Skill 32GB DDR5.jpg" },
+            // RAM (7)
+            { id: 29, name: "Corsair 8GB DDR4", price: 8999, category: "ram", desc: "3200MHz, Desktop", img: "images/Corsair 8GB DDR4.jpg", specs: ["Capacity: 8GB", "Speed: 3200MHz", "Type: DDR4", "Latency: CL16", "Heatspreader"] },
+            { id: 30, name: "G.Skill 16GB DDR4", price: 15499, category: "ram", desc: "3600MHz, RGB", img: "images/G.Skill 16GB DDR4.jpg", specs: ["Capacity: 16GB (2x8)", "Speed: 3600MHz", "RGB lighting", "CL18", "Intel XMP"] },
+            { id: 31, name: "Kingston 8GB", price: 7599, category: "ram", desc: "2666MHz, Desktop", img: "images/Kingston 8GB.jpg", specs: ["8GB DDR4", "2666MHz", "CL19", "1.2V", "Non-ECC"] },
+            { id: 32, name: "Crucial 16GB", price: 14999, category: "ram", desc: "3200MHz, Laptop", img: "images/Crucial 16GB.jpg", specs: ["16GB DDR4", "3200MHz", "SO-DIMM", "CL22", "Laptop memory"] },
+            { id: 33, name: "Corsair 32GB DDR4", price: 25999, category: "ram", desc: "3600MHz, RGB", img: "images/Corsair 32GB DDR4.jpg", specs: ["32GB (2x16)", "3600MHz", "RGB Pro", "CL18", "Dual channel"] },
+            { id: 34, name: "Samsung 16GB DDR5", price: 21499, category: "ram", desc: "4800MHz, Desktop", img: "images/Samsung 16GB DDR5.jpg", specs: ["16GB DDR5", "4800MHz", "CL40", "1.1V", "Desktop"] },
+            { id: 35, name: "G.Skill 32GB DDR5", price: 36999, category: "ram", desc: "6000MHz, RGB", img: "images/G.Skill 32GB DDR5.jpg", specs: ["32GB (2x16)", "6000MHz", "DDR5", "CL36", "RGB"] },
 
-    // Motherboards (7) - Prices in PKR
-    { id: 36, name: "MSI B660M-A", price: 31999, category: "motherboard", desc: "DDR4, LGA 1700", img: "images/MSI B660M-A.jpg" },
-    { id: 37, name: "ASUS Prime B660", price: 36499, category: "motherboard", desc: "DDR4, WiFi", img: "images/ASUS Prime B660.jpg" },
-    { id: 38, name: "Gigabyte B550M", price: 29999, category: "motherboard", desc: "AM4, DDR4", img: "images/Gigabyte B550M.jpg" },
-    { id: 39, name: "ASRock B450M", price: 24999, category: "motherboard", desc: "AM4, Micro ATX", img: "images/ASRock B450M.jpg" },
-    { id: 40, name: "MSI Z690-A", price: 58999, category: "motherboard", desc: "DDR5, PCIe 5.0", img: "images/MSI Z690-A.jpg" },
-    { id: 41, name: "ASUS ROG B660", price: 52999, category: "motherboard", desc: "DDR5, WiFi 6", img: "images/ASUS ROG B660.jpg" },
-    { id: 42, name: "Gigabyte Z690", price: 61999, category: "motherboard", desc: "DDR5, ATX", img: "images/Gigabyte Z690.jpg" }
-];
+            // Motherboards (7)
+            { id: 36, name: "MSI B660M-A", price: 31999, category: "motherboard", desc: "DDR4, LGA 1700", img: "images/MSI B660M-A.jpg", specs: ["Chipset: B660", "Socket: LGA1700", "DDR4 support", "M.2 slot", "PCIe 4.0"] },
+            { id: 37, name: "ASUS Prime B660", price: 36499, category: "motherboard", desc: "DDR4, WiFi", img: "images/ASUS Prime B660.jpg", specs: ["B660 Chipset", "LGA1700", "WiFi 6", "DDR4", "2x M.2"] },
+            { id: 38, name: "Gigabyte B550M", price: 29999, category: "motherboard", desc: "AM4, DDR4", img: "images/Gigabyte B550M.jpg", specs: ["B550 Chipset", "Socket AM4", "PCIe 4.0", "M.2 thermal", "microATX"] },
+            { id: 39, name: "ASRock B450M", price: 24999, category: "motherboard", desc: "AM4, Micro ATX", img: "images/ASRock B450M.jpg", specs: ["B450 Chipset", "AM4", "DDR4", "HDMI/DVI", "M.2 slot"] },
+            { id: 40, name: "MSI Z690-A", price: 58999, category: "motherboard", desc: "DDR5, PCIe 5.0", img: "images/MSI Z690-A.jpg", specs: ["Z690 Chipset", "LGA1700", "DDR5", "PCIe 5.0", "3x M.2"] },
+            { id: 41, name: "ASUS ROG B660", price: 52999, category: "motherboard", desc: "DDR5, WiFi 6", img: "images/ASUS ROG B660.jpg", specs: ["B660", "LGA1700", "DDR5", "WiFi 6", "ROG Strix"] },
+            { id: 42, name: "Gigabyte Z690", price: 61999, category: "motherboard", desc: "DDR5, ATX", img: "images/Gigabyte Z690.jpg", specs: ["Z690 Chipset", "DDR5", "4x M.2", "PCIe 5.0", "ATX"] }
+        ];
 
-        // Cart array
+        // Cart array - stores items with quantity
         let cart = [];
 
-        // Page navigation with scroll to top
+        // ==================== PAGE NAVIGATION ====================
         function showPage(pageName) {
             // Hide all pages
             document.querySelectorAll('.page').forEach(page => {
@@ -830,6 +1012,7 @@ const products = [
                 displayProducts('all', 'home');
             } else if (pageName === 'products') {
                 displayProducts('all', 'products');
+                populateCompareSelects('all');
             }
         }
 
@@ -841,7 +1024,12 @@ const products = [
             });
         }
 
-        // Filter products by category
+        // Mobile menu toggle
+        function toggleMenu() {
+            document.getElementById('navbar').classList.toggle('active');
+        }
+
+        // ==================== PRODUCT DISPLAY ====================
         function filterProducts(category, page) {
             displayProducts(category, page);
             
@@ -853,9 +1041,12 @@ const products = [
                     btn.classList.add('active');
                 }
             });
+            
+            if (page === 'products') {
+                populateCompareSelects(category);
+            }
         }
 
-        // Display products
         function displayProducts(category, page) {
             const containerId = page === 'home' ? 'home-products' : 'products-container';
             const container = document.getElementById(containerId);
@@ -869,20 +1060,22 @@ const products = [
             }
             
             container.innerHTML = filtered.map(product => {
-                // Escape quotes for onclick
-                const productName = product.name.replace(/'/g, "\\'");
+                // Create specs list HTML
+                const specsList = product.specs.map(spec => `<li>${spec}</li>`).join('');
+                
                 return `
                     <div class="product-card">
                         <div class="product-image">
-                            <img src="${product.img}" alt="${product.name}" onerror="this.src='https://via.placeholder.com/300x200?text=${productName}'">
+                            <img src="${product.img}" alt="${product.name}" onerror="this.src='https://via.placeholder.com/300x200?text=${product.name}'">
                         </div>
                         <div class="product-info">
                             <h3>${product.name}</h3>
                             <div class="price">Rs. ${product.price.toLocaleString()}</div>
                             <p class="description">${product.desc}</p>
+                            <ul class="specs">${specsList}</ul>
                             <div>
                                 <button class="btn" onclick="addToCart(${product.id})">Add to Cart</button>
-                                <button class="btn btn-whatsapp" onclick='openWhatsApp("${productName}")'>WhatsApp</button>
+                                <button class="btn btn-whatsapp" onclick='openWhatsApp("${product.name}")'>WhatsApp</button>
                             </div>
                         </div>
                     </div>
@@ -890,12 +1083,74 @@ const products = [
             }).join('');
         }
 
-        // Add to cart
+        // ==================== COMPARISON FUNCTIONS ====================
+        function populateCompareSelects(category = 'all') {
+            const filtered = category === 'all' ? products : products.filter(p => p.category === category);
+            const select1 = document.getElementById('compare1');
+            const select2 = document.getElementById('compare2');
+            
+            if (!select1 || !select2) return;
+            
+            let options = '<option value="">-- Choose --</option>' + 
+                filtered.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+            
+            select1.innerHTML = options;
+            select2.innerHTML = options;
+            
+            document.getElementById('compare-table').classList.remove('active');
+        }
+
+        function updateCompareTable() {
+            const id1 = document.getElementById('compare1').value;
+            const id2 = document.getElementById('compare2').value;
+            
+            if (!id1 || !id2) {
+                document.getElementById('compare-table').classList.remove('active');
+                return;
+            }
+            
+            const p1 = products.find(p => p.id == id1);
+            const p2 = products.find(p => p.id == id2);
+            
+            if (!p1 || !p2) return;
+            
+            if (p1.category !== p2.category) {
+                alert('Please select two products from the same category for fair comparison.');
+                return;
+            }
+            
+            document.getElementById('compare-title1').innerText = p1.name;
+            document.getElementById('compare-title2').innerText = p2.name;
+            
+            // Extract unique spec keys (text before colon)
+            const extractKey = spec => spec.split(':')[0].trim();
+            const allKeys = [...new Set([...p1.specs.map(extractKey), ...p2.specs.map(extractKey)])];
+            
+            let rows = `<tr><td>Price</td><td>Rs. ${p1.price.toLocaleString()}</td><td>Rs. ${p2.price.toLocaleString()}</td></tr>`;
+            
+            allKeys.forEach(key => {
+                const val1 = p1.specs.find(s => s.startsWith(key))?.split(':')[1]?.trim() || '—';
+                const val2 = p2.specs.find(s => s.startsWith(key))?.split(':')[1]?.trim() || '—';
+                rows += `<tr><td>${key}</td><td>${val1}</td><td>${val2}</td></tr>`;
+            });
+            
+            document.getElementById('compare-body').innerHTML = rows;
+            document.getElementById('compare-table').classList.add('active');
+        }
+
+        function clearCompare() {
+            document.getElementById('compare1').value = '';
+            document.getElementById('compare2').value = '';
+            document.getElementById('compare-table').classList.remove('active');
+        }
+
+        // ==================== CART FUNCTIONS (with Cancel/Remove) ====================
         function addToCart(productId) {
             const product = products.find(p => p.id === productId);
             if (!product) return;
 
             const existingItem = cart.find(item => item.id === productId);
+            
             if (existingItem) {
                 existingItem.quantity += 1;
             } else {
@@ -903,19 +1158,57 @@ const products = [
             }
             
             updateCartDisplay();
-            alert(`${product.name} added to cart!`);
+            showNotification(`${product.name} added to cart!`, 'success');
         }
 
-        // Update cart display
+        function removeFromCart(productId) {
+            const productIndex = cart.findIndex(item => item.id === productId);
+            
+            if (productIndex !== -1) {
+                const productName = cart[productIndex].name;
+                cart.splice(productIndex, 1);
+                updateCartDisplay();
+                showNotification(`${productName} removed from cart!`, 'info');
+            }
+        }
+
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            
+            if (item) {
+                item.quantity += change;
+                
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCartDisplay();
+                }
+            }
+        }
+
+        function clearCart() {
+            if (cart.length === 0) return;
+            
+            if (confirm('Are you sure you want to empty your cart?')) {
+                cart = [];
+                updateCartDisplay();
+                showNotification('Cart has been emptied!', 'info');
+            }
+        }
+
         function updateCartDisplay() {
             const cartItems = document.getElementById('cart-items');
             const cartTotal = document.getElementById('cart-total');
+            const clearCartBtn = document.getElementById('clear-cart-btn');
+            const checkoutBtn = document.getElementById('checkout-btn');
             
             if (!cartItems || !cartTotal) return;
 
             if (cart.length === 0) {
-                cartItems.innerHTML = '<p style="text-align: center; color: #666;">Your cart is empty</p>';
+                cartItems.innerHTML = '<p style="text-align: center; color: #666; padding: 2rem;">Your cart is empty. Start adding products!</p>';
                 cartTotal.textContent = 'Total: Rs. 0';
+                if (clearCartBtn) clearCartBtn.style.display = 'none';
+                if (checkoutBtn) checkoutBtn.style.display = 'none';
                 return;
             }
 
@@ -923,18 +1216,31 @@ const products = [
             cartItems.innerHTML = cart.map(item => {
                 const itemTotal = item.price * item.quantity;
                 total += itemTotal;
+                
                 return `
                     <div class="cart-item">
-                        <span>${item.name} x${item.quantity}</span>
-                        <span>Rs. ${itemTotal.toLocaleString()}</span>
+                        <div class="cart-item-info">
+                            <span style="font-weight: 600;">${item.name}</span>
+                            <span class="cart-item-price">Rs. ${item.price.toLocaleString()}</span>
+                        </div>
+                        <div class="cart-item-actions">
+                            <div class="cart-quantity">
+                                <button class="btn btn-sm" onclick="updateQuantity(${item.id}, -1)">−</button>
+                                <span>${item.quantity}</span>
+                                <button class="btn btn-sm" onclick="updateQuantity(${item.id}, 1)">+</button>
+                            </div>
+                            <button class="btn btn-danger btn-sm" onclick="removeFromCart(${item.id})">Remove</button>
+                        </div>
                     </div>
                 `;
             }).join('');
 
             cartTotal.textContent = `Total: Rs. ${total.toLocaleString()}`;
+            
+            if (clearCartBtn) clearCartBtn.style.display = 'inline-block';
+            if (checkoutBtn) checkoutBtn.style.display = 'inline-block';
         }
 
-        // Checkout via WhatsApp
         function checkout() {
             if (cart.length === 0) {
                 alert('Your cart is empty!');
@@ -949,34 +1255,41 @@ const products = [
                 total += item.price * item.quantity;
             });
             
-            message += `%0A*Total: Rs. ${total.toLocaleString()}*`;
+            message += `%0A*Total: Rs. ${total.toLocaleString()}*%0A%0A`;
+            message += `Please confirm my order. Thank you!`;
             
-            window.open(`https://wa.me/923211234567?text=${message}`, '_blank');
+            window.open(`https://wa.me/923183782852?text=${message}`, '_blank');
+        }
+
+        // Simple notification function
+        function showNotification(message, type = 'info') {
+            // You can enhance this with a proper toast notification
+            alert(message);
         }
 
         // WhatsApp enquiry
         function openWhatsApp(productName) {
             const message = `Hello Compute Mart Pakistan! I am interested in *${productName}*. Please provide more details.`;
-            window.open(`https://wa.me/923211234567?text=${encodeURIComponent(message)}`, '_blank');
+            window.open(`https://wa.me/923183782852?text=${encodeURIComponent(message)}`, '_blank');
         }
 
-        // Netlify form submit handler
+        // ==================== FORM HANDLING ====================
         function handleNetlifySubmit(event) {
             // Show success message after form submission
             setTimeout(function() {
                 document.getElementById('form-success').style.display = 'block';
                 document.querySelector('form[name="contact"]').reset();
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    document.getElementById('form-success').style.display = 'none';
+                }, 5000);
             }, 1000);
             
             return true; // Allow Netlify to handle the form
         }
 
-        // Mobile menu toggle
-        function toggleMenu() {
-            document.getElementById('navbar').classList.toggle('active');
-        }
-
-        // Initialize
+        // ==================== INITIALIZATION ====================
         window.onload = function() {
             showPage('home');
             updateCartDisplay();
