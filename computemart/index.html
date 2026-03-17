@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+
+    <!-- Favicon-->
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2906/2906277.png">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%231e3c72'>🖥️</text></svg>">
+    <title>Compute Mart - Computer Hardware Store Pakistan</title>
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7fc;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header and Navigation */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            float: left;
+        }
+
+        .logo span {
+            color: #ffd700;
+        }
+
+        .nav-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            float: right;
+            margin-top: 5px;
+            color: white;
+        }
+
+        nav {
+            float: right;
+            margin-top: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li {
+            float: left;
+            margin-left: 2rem;
+            list-style: none;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: #ffd700;
+            color: #1e3c72;
+        }
+
+        header::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        /* Hero Slider Section */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .slider-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slider {
+            display: flex;
+            width: 500%;
+            height: 100%;
+            animation: slide 20s infinite linear;
+        }
+
+        .slide {
+            width: 20%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+            width: 80%;
+        }
+
+        .slide-content h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .slide-content p {
+            font-size: 1.5rem;
+        }
+
+        @keyframes slide {
+            0%, 15% { transform: translateX(0); }
+            20%, 35% { transform: translateX(-20%); }
+            40%, 55% { transform: translateX(-40%); }
+            60%, 75% { transform: translateX(-60%); }
+            80%, 95% { transform: translateX(-80%); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1e3c72;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #1e3c72, #ffd700);
+            border-radius: 2px;
+        }
+
+        /* Category Buttons */
+        .category-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .category-btn {
+            padding: 0.8rem 1.5rem;
+            background: white;
+            border: 2px solid #1e3c72;
+            color: #1e3c72;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: #1e3c72;
+            color: white;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.3rem;
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-info .price {
+            font-size: 1.5rem;
+            color: #2a5298;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-info .description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.2rem;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #2a5280 0%, #1e3c72 100%);
+            transform: scale(1.05);
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+        }
+
+        .btn-whatsapp:hover {
+            background: #128C7E;
+        }
+
+        /* Cart Section */
+        .cart-section {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-total {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1e3c72;
+            text-align: right;
+            margin-top: 1rem;
+        }
+
+        /* About Page */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: #1e3c72;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 15px;
+        }
+
+        /* Contact Page */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #1e3c72;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2a5298;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            color: white;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-icon {
+            font-size: 1.8rem;
+            margin-right: 1rem;
+        }
+
+        /* Form Success Message */
+        .form-success {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #d4edda;
+            color: #155724;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+
+        .form-error {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f8d7da;
+            color: #721c24;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+                margin-top: 2px;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                float: none;
+                margin-top: 1rem;
+                background: rgba(30, 60, 114, 0.95);
+                padding: 1rem;
+                border-radius: 10px;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul li {
+                float: none;
+                margin: 0.5rem 0;
+                text-align: center;
+            }
+
+            nav ul li a {
+                display: block;
+                width: 100%;
+            }
+
+            .hero {
+                height: 350px;
+            }
+
+            .slide-content h2 {
+                font-size: 2rem;
+            }
+
+            .slide-content p {
+                font-size: 1.2rem;
+            }
+
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 375px){
+            div.logo{
+                font-size: 28px;
+                margin-top: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">COMPUTE <span>MART</span></div>
+        <div class="nav-toggle" onclick="toggleMenu()">☰</div>
+        <nav id="navbar">
+            <ul>
+                <li><a onclick="showPage('home'); scrollToTop()" class="active">Home</a></li>
+                <li><a onclick="showPage('products'); scrollToTop()">Products</a></li>
+                <li><a onclick="showPage('about'); scrollToTop()">About</a></li>
+                <li><a onclick="showPage('contact'); scrollToTop()">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page active-page">
+        <!-- Hero Slider -->
+        <section class="hero">
+            <div class="slider-container">
+                <div class="slider">
+                    <div class="slide">
+                        <img src="images/Gaming mouse.jpg" alt="Gaming Mouse">
+                        <div class="slide-content">
+                            <h2>Premium Gaming Mouse</h2>
+                            <p>High precision, RGB lighting</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="images/Gaming Keyboard.jpg" alt="Gaming Keyboard">
+                        <div class="slide-content">
+                            <h2>Mechanical Keyboards</h2>
+                            <p>Ultimate typing experience</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="images/LED Monitor.jpg" alt="LED Monitor">
+                        <div class="slide-content">
+                            <h2>4K LED Monitors</h2>
+                            <p>Crystal clear display</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="images/CPU.jpg" alt="CPU">
+                        <div class="slide-content">
+                            <h2>High Performance CPUs</h2>
+                            <p>Latest Gen Processors</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="images/RAM1.jpg" alt="RAM">
+                        <div class="slide-content">
+                            <h2>DDR5 RAM</h2>
+                            <p>Lightning fast memory</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section with Product Cards -->
+        <div class="container">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="category-buttons">
+                <button class="category-btn active" onclick="filterProducts('all', 'home')">All Products</button>
+                <button class="category-btn" onclick="filterProducts('mouse', 'home')">🖱️ Mouse</button>
+                <button class="category-btn" onclick="filterProducts('keyboard', 'home')">⌨️ Keyboard</button>
+                <button class="category-btn" onclick="filterProducts('monitor', 'home')">🖥️ Monitor</button>
+                <button class="category-btn" onclick="filterProducts('processor', 'home')">⚡ Processor</button>
+                <button class="category-btn" onclick="filterProducts('ram', 'home')">🔋 RAM</button>
+                <button class="category-btn" onclick="filterProducts('motherboard', 'home')">🔧 Motherboard</button>
+            </div>
+            <div id="home-products" class="products-grid"></div>
+        </div>
+    </div>
+
+    <!-- Products Page -->
+    <div id="products-page" class="page" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">All Products</h2>
+            <div class="category-buttons">
+                <button class="category-btn active" onclick="filterProducts('all', 'products')">All</button>
+                <button class="category-btn" onclick="filterProducts('mouse', 'products')">🖱️ Mouse</button>
+                <button class="category-btn" onclick="filterProducts('keyboard', 'products')">⌨️ Keyboard</button>
+                <button class="category-btn" onclick="filterProducts('monitor', 'products')">🖥️ Monitor</button>
+                <button class="category-btn" onclick="filterProducts('processor', 'products')">⚡ Processor</button>
+                <button class="category-btn" onclick="filterProducts('ram', 'products')">🔋 RAM</button>
+                <button class="category-btn" onclick="filterProducts('motherboard', 'products')">🔧 Motherboard</button>
+            </div>
+            <div id="products-container" class="products-grid"></div>
+            
+            <!-- Shopping Cart -->
+            <div class="cart-section">
+                <h3 style="color: #1e3c72; margin-bottom: 1rem;">🛒 Your Cart</h3>
+                <div id="cart-items"></div>
+                <div id="cart-total" class="cart-total">Total: Rs. 0</div>
+                <button class="btn" onclick="checkout()" style="width: 100%; margin-top: 1rem;">Checkout via WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about-page" class="page" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">About Compute Mart</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Your Trusted Computer Hardware Partner Since 2020</h3>
+                    <p>Compute Mart is a leading provider of high-quality computer hardware and accessories in Pakistan. We specialize in providing the latest and greatest components for PC enthusiasts, gamers, and professionals.</p>
+                    <p>Our mission is to offer genuine products at competitive prices with exceptional customer service. We carefully select each product to ensure it meets our quality standards and provides the best value for our customers across Pakistan.</p>
+                    
+                    <div class="features">
+                        <div class="feature-item">
+                            <div class="feature-icon">⭐</div>
+                            <h4>Quality Products</h4>
+                            <p>100% genuine products</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🚚</div>
+                            <h4>Fast Delivery</h4>
+                            <p>Delivery across Pakistan</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🔧</div>
+                            <h4>Expert Support</h4>
+                            <p>Technical assistance available</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">💰</div>
+                            <h4>Best Prices</h4>
+                            <p>Price match guarantee</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="images/About.jpg" alt="Computer Store">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page with Netlify Form -->
+    <div id="contact-page" class="page" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-container">
+                <div class="contact-form">
+                    <h3 style="margin-bottom: 1.5rem; color: #1e3c72;">Send us a message</h3>
+                    
+                    <!-- Netlify Form - data-netlify="true" is important -->
+                    <form name="contact" method="POST" data-netlify="true" onsubmit="return handleNetlifySubmit(event)">
+                        <!-- Hidden input required for Netlify forms -->
+                        <input type="hidden" name="form-name" value="contact" />
+                        
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" required placeholder="Tell us about your requirement..."></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+                    </form>
+                    
+                    <!-- Success Message (hidden by default) -->
+                    <div id="form-success" class="form-success">
+                        ✅ Thank you! Your message has been sent. We'll contact you soon.
+                    </div>
+                    
+                    <!-- Error Message (hidden by default) -->
+                    <div id="form-error" class="form-error">
+                        ❌ Error sending message. Please try again or WhatsApp us directly.
+                    </div>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div class="info-text">Karachi, Pakistan</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">📞</div>
+                        <div class="info-text">+92 3183782852</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">✉️</div>
+                        <div class="info-text">info@computemart.pk</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">⏰</div>
+                        <div class="info-text">Mon - Sat: 11:00 AM - 9:00 PM</div>
+                    </div>
+                    
+                    <!-- WhatsApp Button -->
+                    <div style="margin-top: 2rem;">
+                        <a href="https://wa.me/923183782852" target="_blank" class="btn btn-whatsapp" style="display: block; text-align: center;">📱 WhatsApp Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Compute Mart Pakistan. All rights reserved. | Your Trusted Computer Hardware Partner</p>
+    </footer>
+
+    <script>
+        
+const products = [
+    // Mice (7) - Prices in PKR
+    { id: 1, name: "Logitech G502 Hero", price: 15499, category: "mouse", desc: "25K DPI, 11 buttons, RGB", img: "images/Logitech G502 Hero.jpg" },
+    { id: 2, name: "Razer DeathAdder V2", price: 14299, category: "mouse", desc: "20K DPI, Optical switches", img: "images/Razer DeathAdder V2.jpg" },
+    { id: 3, name: "SteelSeries Rival 600", price: 16499, category: "mouse", desc: "Dual sensor, 12K DPI", img: "images/SteelSeries Rival 600.jpg" },
+    { id: 4, name: "Corsair Harpoon RGB", price: 12999, category: "mouse", desc: "6K DPI, Lightweight", img: "images/Corsair Harpoon RGB.jpg" },
+    { id: 5, name: "HyperX Pulsefire", price: 13499, category: "mouse", desc: "16K DPI, Omron switches", img: "images/HyperX Pulsefire.jpg" },
+    { id: 6, name: "ASUS ROG Gladius", price: 15299, category: "mouse", desc: "19K DPI, RGB, Ergonomic", img: "images/ASUS ROG Gladius.jpg" },
+    { id: 7, name: "Cooler Master MM710", price: 13999, category: "mouse", desc: "16K DPI, Ultra-light 53g", img: "images/Cooler Master MM710.jpg" },
+
+    // Keyboards (7) - Prices in PKR
+    { id: 8, name: "Redragon K552", price: 12799, category: "keyboard", desc: "Mechanical, RGB, Blue switches", img: "images/Redragon K552.jpg" },
+    { id: 9, name: "Cosmic Byte CB-GK-16", price: 11999, category: "keyboard", desc: "RGB, Outemu Blue", img: "images/Cosmic Byte CB-GK-16.jpg" },
+    { id: 10, name: "Zebronics Max Plus", price: 11599, category: "keyboard", desc: "RGB, Multimedia keys", img: "images/Zebronics Max Plus.jpg" },
+    { id: 11, name: "Razer BlackWidow", price: 18499, category: "keyboard", desc: "Green switches, RGB", img: "images/Razer BlackWidow.jpg" },
+    { id: 12, name: "Logitech G413", price: 16499, category: "keyboard", desc: "Mechanical, Aluminum", img: "images/Logitech G413.jpg" },
+    { id: 13, name: "Corsair K70 RGB", price: 22499, category: "keyboard", desc: "Cherry MX, Aluminum", img: "images/Corsair K70 RGB.jpg" },
+    { id: 14, name: "HyperX Alloy FPS", price: 15499, category: "keyboard", desc: "Cherry MX Red, Compact", img: "images/HyperX Alloy FPS.jpg" },
+
+    // Monitors (7) - Prices in PKR
+    { id: 15, name: "LG 22 inch HD", price: 28499, category: "monitor", desc: "22 inch, 60Hz, IPS", img: "images/LG 22 inch HD.jpg" },
+    { id: 16, name: "Samsung 24 inch", price: 32999, category: "monitor", desc: "24 inch, 75Hz, VA", img: "images/Samsung 24 inch.jpg" },
+    { id: 17, name: "Acer 27 inch 4K", price: 74999, category: "monitor", desc: "27 inch 4K, IPS, 60Hz", img: "images/Acer 27 inch 4K.jpg" },
+    { id: 18, name: "BenQ Zowie 24", price: 58999, category: "monitor", desc: "144Hz, 1ms, TN", img: "images/BenQ Zowie 24.jpg" },
+    { id: 19, name: "MSI 27 inch", price: 102999, category: "monitor", desc: "165Hz, 1ms, Curved", img: "images/MSI 27 inch.jpg" },
+    { id: 20, name: "LG Ultrawide 29", price: 65999, category: "monitor", desc: "29 inch Ultrawide", img: "images/LG Ultrawide 29.jpg" },
+    { id: 21, name: "ASUS 24 inch", price: 42999, category: "monitor", desc: "144Hz, 1ms, IPS", img: "images/ASUS 24 inch.jpg" },
+
+    // Processors (7) - Prices in PKR
+    { id: 22, name: "Intel i3-12100", price: 30499, category: "processor", desc: "4 cores, 8 threads", img: "images/Intel i3-12100.jpg" },
+    { id: 23, name: "Intel i5-12400", price: 46499, category: "processor", desc: "6 cores, 12 threads", img: "images/Intel i5-12400.jpg" },
+    { id: 24, name: "Intel i7-12700", price: 78999, category: "processor", desc: "12 cores, 20 threads", img: "images/Intel i7-12700.jpg" },
+    { id: 25, name: "AMD Ryzen 5 5600", price: 45499, category: "processor", desc: "6 cores, 12 threads", img: "images/AMD Ryzen 5 5600.jpg" },
+    { id: 26, name: "AMD Ryzen 7 5800", price: 77999, category: "processor", desc: "8 cores, 16 threads", img: "images/AMD Ryzen 7 5800.jpg" },
+    { id: 27, name: "AMD Ryzen 9 5900", price: 108999, category: "processor", desc: "12 cores, 24 threads", img: "images/AMD Ryzen 9 5900.jpg" },
+    { id: 28, name: "Intel i9-12900", price: 125999, category: "processor", desc: "16 cores, 24 threads", img: "images/Intel i9-12900.jpg" },
+
+    // RAM (7) - Prices in PKR
+    { id: 29, name: "Corsair 8GB DDR4", price: 8999, category: "ram", desc: "3200MHz, Desktop", img: "images/Corsair 8GB DDR4.jpg" },
+    { id: 30, name: "G.Skill 16GB DDR4", price: 15499, category: "ram", desc: "3600MHz, RGB", img: "images/G.Skill 16GB DDR4.jpg" },
+    { id: 31, name: "Kingston 8GB", price: 7599, category: "ram", desc: "2666MHz, Desktop", img: "images/Kingston 8GB.jpg" },
+    { id: 32, name: "Crucial 16GB", price: 14999, category: "ram", desc: "3200MHz, Laptop", img: "images/Crucial 16GB.jpg" },
+    { id: 33, name: "Corsair 32GB DDR4", price: 25999, category: "ram", desc: "3600MHz, RGB", img: "images/Corsair 32GB DDR4.jpg" },
+    { id: 34, name: "Samsung 16GB DDR5", price: 21499, category: "ram", desc: "4800MHz, Desktop", img: "images/Samsung 16GB DDR5.jpg" },
+    { id: 35, name: "G.Skill 32GB DDR5", price: 36999, category: "ram", desc: "6000MHz, RGB", img: "images/G.Skill 32GB DDR5.jpg" },
+
+    // Motherboards (7) - Prices in PKR
+    { id: 36, name: "MSI B660M-A", price: 31999, category: "motherboard", desc: "DDR4, LGA 1700", img: "images/MSI B660M-A.jpg" },
+    { id: 37, name: "ASUS Prime B660", price: 36499, category: "motherboard", desc: "DDR4, WiFi", img: "images/ASUS Prime B660.jpg" },
+    { id: 38, name: "Gigabyte B550M", price: 29999, category: "motherboard", desc: "AM4, DDR4", img: "images/Gigabyte B550M.jpg" },
+    { id: 39, name: "ASRock B450M", price: 24999, category: "motherboard", desc: "AM4, Micro ATX", img: "images/ASRock B450M.jpg" },
+    { id: 40, name: "MSI Z690-A", price: 58999, category: "motherboard", desc: "DDR5, PCIe 5.0", img: "images/MSI Z690-A.jpg" },
+    { id: 41, name: "ASUS ROG B660", price: 52999, category: "motherboard", desc: "DDR5, WiFi 6", img: "images/ASUS ROG B660.jpg" },
+    { id: 42, name: "Gigabyte Z690", price: 61999, category: "motherboard", desc: "DDR5, ATX", img: "images/Gigabyte Z690.jpg" }
+];
+
+        // Cart array
+        let cart = [];
+
+        // Page navigation with scroll to top
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.style.display = 'none';
+            });
+            
+            // Show selected page
+            document.getElementById(pageName + '-page').style.display = 'block';
+            
+            // Update active link
+            document.querySelectorAll('nav ul li a').forEach(link => {
+                link.classList.remove('active');
+                if(link.textContent.toLowerCase().includes(pageName)) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Close mobile menu
+            document.getElementById('navbar').classList.remove('active');
+            
+            // Display products based on page
+            if (pageName === 'home') {
+                displayProducts('all', 'home');
+            } else if (pageName === 'products') {
+                displayProducts('all', 'products');
+            }
+        }
+
+        // Scroll to top function
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Filter products by category
+        function filterProducts(category, page) {
+            displayProducts(category, page);
+            
+            // Update active button
+            document.querySelectorAll('#' + page + '-page .category-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase().includes(category) || 
+                    (category === 'all' && btn.textContent.includes('All'))) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        // Display products
+        function displayProducts(category, page) {
+            const containerId = page === 'home' ? 'home-products' : 'products-container';
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const filtered = category === 'all' ? products : products.filter(p => p.category === category);
+            
+            if (filtered.length === 0) {
+                container.innerHTML = '<p style="text-align: center; grid-column: 1/-1;">No products found</p>';
+                return;
+            }
+            
+            container.innerHTML = filtered.map(product => {
+                // Escape quotes for onclick
+                const productName = product.name.replace(/'/g, "\\'");
+                return `
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="${product.img}" alt="${product.name}" onerror="this.src='https://via.placeholder.com/300x200?text=${productName}'">
+                        </div>
+                        <div class="product-info">
+                            <h3>${product.name}</h3>
+                            <div class="price">Rs. ${product.price.toLocaleString()}</div>
+                            <p class="description">${product.desc}</p>
+                            <div>
+                                <button class="btn" onclick="addToCart(${product.id})">Add to Cart</button>
+                                <button class="btn btn-whatsapp" onclick='openWhatsApp("${productName}")'>WhatsApp</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Add to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCartDisplay();
+            alert(`${product.name} added to cart!`);
+        }
+
+        // Update cart display
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            
+            if (!cartItems || !cartTotal) return;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; color: #666;">Your cart is empty</p>';
+                cartTotal.textContent = 'Total: Rs. 0';
+                return;
+            }
+
+            let total = 0;
+            cartItems.innerHTML = cart.map(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                return `
+                    <div class="cart-item">
+                        <span>${item.name} x${item.quantity}</span>
+                        <span>Rs. ${itemTotal.toLocaleString()}</span>
+                    </div>
+                `;
+            }).join('');
+
+            cartTotal.textContent = `Total: Rs. ${total.toLocaleString()}`;
+        }
+
+        // Checkout via WhatsApp
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+
+            let message = "🛒 *New Order from Compute Mart Pakistan*%0A%0A";
+            let total = 0;
+            
+            cart.forEach(item => {
+                message += `${item.name} x${item.quantity} = Rs. ${(item.price * item.quantity).toLocaleString()}%0A`;
+                total += item.price * item.quantity;
+            });
+            
+            message += `%0A*Total: Rs. ${total.toLocaleString()}*`;
+            
+            window.open(`https://wa.me/923211234567?text=${message}`, '_blank');
+        }
+
+        // WhatsApp enquiry
+        function openWhatsApp(productName) {
+            const message = `Hello Compute Mart Pakistan! I am interested in *${productName}*. Please provide more details.`;
+            window.open(`https://wa.me/923211234567?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // Netlify form submit handler
+        function handleNetlifySubmit(event) {
+            // Show success message after form submission
+            setTimeout(function() {
+                document.getElementById('form-success').style.display = 'block';
+                document.querySelector('form[name="contact"]').reset();
+            }, 1000);
+            
+            return true; // Allow Netlify to handle the form
+        }
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            document.getElementById('navbar').classList.toggle('active');
+        }
+
+        // Initialize
+        window.onload = function() {
+            showPage('home');
+            updateCartDisplay();
+        };
+    </script>
+</body>
+</html>
